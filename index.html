@@ -478,13 +478,19 @@ header, nav {
         <p>&copy; 2026 Berihu Tigabey. All rights reserved.</p>
     </footer>
     <script>
+<nav class="bottom-menu" aria-label="Quick actions">
+  <a href="#contact" class="bottom-item">Contact Me</a>
+  <button id="themeToggle" type="button" class="bottom-item bottom-btn" onclick="toggleTheme()">
+    Dark Mode
+  </button>
+</nav>
 function applyTheme(isDark) {
-  document.body.classList.toggle("dark-mode", isDark);
-  const btn = document.getElementById("themeToggle");
-  if (btn) {
-    btn.textContent = isDark ? "Light Mode" : "Dark Mode";
-  }
-}
+        document.body.classList.toggle("dark-mode", isDark);
+        const btn = document.getElementById("themeToggle");
+        if (btn) {
+            btn.textContent = isDark ? "Light Mode" : "Dark Mode";
+        }
+    }
 
 function toggleTheme() {
   const nextDark = !document.body.classList.contains("dark-mode");

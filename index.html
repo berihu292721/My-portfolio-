@@ -308,6 +308,76 @@
             font-size: 0.85rem;
             margin-top: 3rem;
         }
+     :root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --header-bg: #0f1e36;
+  --text: #162032;
+  --muted: #4b5b73;
+  --border: #dde3ee;
+}
+
+body.dark-mode {
+  --bg: #0b1320;
+  --surface: #132035;
+  --header-bg: #070d17;
+  --text: #eef3fb;
+  --muted: #a7b6cc;
+  --border: #243652;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+header, nav {
+  background: var(--header-bg);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.contact-btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.telegram { background: #229ed9; }
+.whatsapp { background: #25d366; color: #082012; }
+.github   { background: #24292f; }
+.linkedin { background: #0a66c2; }
+.email    { background: #475569; }
+
+#themeToggle {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+       
     
     </style>
 </head>
@@ -381,13 +451,57 @@
               <section id="contact">
                 <h2>Contact Me</h2>
                 <p>Email: <a href="mailto:berihutigabey@gmail.com" style="color: #2563eb; text-decoration: none;">berihutigabey@gmail.com</a></p>
-                <p style="margin-top: 8px;">GitHub: <a href="https://github.com/berihu292721" target="_blank" style="color: #2563eb; text-decoration: none;">github.com/berihu292721</a></p>
+            
+        <p style="margin-top: 8px;">GitHub: <a href="https://github.com/berihu292721" target="_blank" style="color: #2563eb; text-decoration: none;">github.com/berihu292721</a></p>
+            <!-- Inside your nav / header -->
+<button id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark or light mode">
+  Dark Mode
+</button>
+
+<!-- Inside your #contact section -->
+<div class="card contact-card">
+  <h3>Contact Me</h3>
+  <p>Reach out directly on your preferred platform:</p>
+  <div class="contact-links">
+    <a class="contact-btn telegram" href="https://t.me/@berihu21" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <a class="contact-btn whatsapp" href="https://wa.me/@berhi19" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="contact-btn github" href="https://github.com/berihu292721" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="contact-btn linkedin" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="contact-btn email" href="mailto:your.email@berihutigabey.com">Email</a>
+  </div>
+</div>
+      
             </section>              
     </div>
 
     <footer>
         <p>&copy; 2026 Berihu Tigabey. All rights reserved.</p>
     </footer>
+function applyTheme(isDark) {
+  document.body.classList.toggle("dark-mode", isDark);
+  const btn = document.getElementById("themeToggle");
+  if (btn) {
+    btn.textContent = isDark ? "Light Mode" : "Dark Mode";
+  }
+}
+
+function toggleTheme() {
+  const nextDark = !document.body.classList.contains("dark-mode");
+  localStorage.setItem("portfolioTheme", nextDark ? "dark" : "light");
+  applyTheme(nextDark);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const saved = localStorage.getItem("portfolioTheme");
+  if (saved === "dark") {
+    applyTheme(true);
+  } else if (saved === "light") {
+    applyTheme(false);
+  } else {
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(prefersDark);
+  }
+});
 
 </body>
 </html>
